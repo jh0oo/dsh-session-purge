@@ -8,7 +8,7 @@
     "zh": "在工作区列表上方新增「删除会话」入口，点开是一个按侧栏样式排布的会话清单：单击选中、再点取消、右上角一键全选、右下角删除。删除先进回收站（可逐字节完整还原），只有在回收站里二次确认「彻底删除」才会清空会话日志目录、投影缓存、会话策略记录、工作区登记、成本记账与无人再引用的附件。拒绝运行中的会话、当前正在对话的会话与 DSH 数据目录以外的路径；每个破坏性请求都必须 confirm:true，插件不注册 tool 也不注册 command。"
   },
   "npm": "dsh-session-purge-jh0oo",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "install": "dsh plugin --profile web add dsh-session-purge-jh0oo",
   "added": "2026-11-19",
   "icon": "https://raw.githubusercontent.com/jh0oo/dsh-session-purge/main/icon.svg",

@@ -13,7 +13,7 @@
  * the plugin's own POST route (`/dsh-session-purge`) on the same origin.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-purge',
+  id: 'dsh-session-purge-jh0oo',
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;

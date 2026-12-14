@@ -214,7 +214,7 @@ dsh plugin --profile web add dsh-session-purge-jh0oo
 dsh plugin --profile web add https://github.com/jh0oo/dsh-session-purge
 
 # 或在插件目录下打包（tarball 必须带 package/ 前缀）
-tar -czf dsh-session-purge-jh0oo-0.1.13.tgz --transform 's,^,package/,' \
+tar -czf dsh-session-purge-jh0oo-0.1.14.tgz --transform 's,^,package/,' \
   index.js client.js lib locale cordis.patch.yml icon.svg README.md CHANGELOG.md LICENSE package.json test tools
 ```
 

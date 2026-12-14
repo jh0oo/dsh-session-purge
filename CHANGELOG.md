@@ -7,6 +7,16 @@
 
 ## [未发布]
 
+## [0.1.14] - 2026-12-14
+
+### 修复 —— 改名后客户端界面无法加载
+
+0.1.13 只改了 `package.json` 与 bundle 补丁的包名，浏览器端
+`client.js` 里 `__ModuleLoader__.load({ id })` 仍是旧名
+`dsh-session-purge`，宿主按新包名 `dsh-session-purge-jh0oo` 加载时
+找不到对应注册，报“loaded without registering … via __ModuleLoader__load”，
+界面因此不显示。现已把客户端注册 id 同步改为新包名。
+
 ## [0.1.13] - 2026-12-14
 
 ### 变更 —— 本地包改名为 `dsh-session-purge-jh0oo`
