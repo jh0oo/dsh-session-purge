@@ -206,7 +206,7 @@ try {
   {
     const liveCtx = makeCtx({
       workspaceRegistry: makeRegistry(ledger),
-      sessions: { get: (id) => (id === DOOMED_A ? { id: DOOMED_A } : undefined) }
+      agents: { get: (id) => (id === DOOMED_A ? { id: DOOMED_A, status: 'running' } : undefined) }
     });
     const liveService = createPurgeService(liveCtx);
     let code = '';
@@ -217,6 +217,26 @@ try {
     }
     check('a live session is refused', code === 'live', code);
     check('the refusal deleted nothing', exists(logPath(DOOMED_A)) && exists(logPath(DOOMED_B)));
+  }
+  {
+    /* A finished session may still be resident in the in-memory session
+       store alongside an idle agent. That is not "running", and it must not
+       lock the row out of deletion. */
+    const idleCtx = makeCtx({
+      workspaceRegistry: makeRegistry(ledger),
+      agents: { get: (id) => (id === DOOMED_A ? { id: DOOMED_A, status: 'idle' } : undefined) },
+      sessions: { get: (id) => (id === DOOMED_A ? { id: DOOMED_A } : undefined) }
+    });
+    const idleService = createPurgeService(idleCtx);
+    const idleBefore = await idleService.list();
+    const idleRow = idleBefore.sessions.find((row) => row.id === DOOMED_A);
+    check('a resident idle session is not live',
+      Boolean(idleRow) && idleRow.live === false, JSON.stringify(idleRow));
+    check('a resident idle session is deletable',
+      Boolean(idleRow) && idleRow.deletable === true, JSON.stringify(idleRow));
+    const idlePreview = await idleService.purge([DOOMED_A], { dryRun: true });
+    check('a resident idle session can be planned for purge',
+      idlePreview.ok === true && idlePreview.plan.length === 1, JSON.stringify(idlePreview));
   }
   {
     const currentCtx = makeCtx({

@@ -7,6 +7,32 @@
 
 ## [未发布]
 
+## [0.1.13] - 2026-12-14
+
+### 变更 —— 本地包改名为 `dsh-session-purge-jh0oo`
+
+npm 上同名的 `dsh-session-purge` 是另一个项目（0.5.x），版本号一直高于本地包，
+插件管理器按包名检查更新时会把本地插件顶掉。本地包改名为
+`dsh-session-purge-jh0oo`，不再与 npm 同名包冲突；bundle 的 `cordis.patch.yml`
+同步指向新包名。
+
+服务 id（`session-purge`）、界面入口、HTTP 路由 `/dsh-session-purge` 以及
+回收站数据目录 `~/.dsh/storages/dsh-session-purge/` 均保持不变，已有回收站
+条目仍可还原。
+
+## [0.1.12] - 2026-12-14
+
+### 修复 —— 已结束的会话仍被标成「运行中」、因而无法删除
+
+`liveState()` 原先把 `sessions.get(id)` 只要有返回就当成「运行中」。可宿主
+`SessionStore` 里的条目在会话结束、agent 空闲之后仍会驻留，只有显式释放或
+关闭应用才移除；于是已结束的会话一直带着橙色「运行中」标签，删除门禁也跟着
+把它挡住。
+
+现在只认 `agents.get(id)` 的 agent 状态：`running`（以及旧版的
+`streaming` / `pending`）才算运行中，`idle` 且仍驻留在 session store 里的
+会话照常显示为可删除。
+
 ## [0.1.10] - 2026-11-20
 
 ### 修复 —— 彻底删除、还原之后列表不刷新

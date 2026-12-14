@@ -1,4 +1,4 @@
-# dsh-session-purge · 删除会话
+# dsh-session-purge-jh0oo · 删除会话
 
 在侧边栏「工作区」上方新增一个 **删除会话** 入口。点开后列出工作区内的全部会话，勾选后一键删除。
 
@@ -110,7 +110,7 @@
 | 关卡 | 作用 |
 | --- | --- |
 | 整批预检 | 只要有一个会话不可删（运行中 / 当前会话 / 路径越界 / 正在写入），**整批都不动**，不会删一半 |
-| 活跃判定 | 有 agent 在 running，或内存 store 仍持有该会话，一律拒绝 |
+| 活跃判定 | 有 agent 在 running（含旧版 streaming / pending）一律拒绝；会话结束后仍驻留内存不算运行中 |
 | 当前会话 | 你正在对话的那个会话永远不能删 |
 | 静默检查 | 读取日志文件 size+mtime 两次（间隔 240 ms），仍在变化就判定为正在写入并拒绝 |
 | 路径围栏 | 目标必须位于 `sessions/` 或 `storages/` 之下，且不得指向插件自己的存储目录 |
@@ -207,8 +207,14 @@ node tools/repair-ledger.mjs --apply --home "D:\other\.dsh"
 ## 安装
 
 ```bash
-# 在插件目录下打包（tarball 必须带 package/ 前缀）
-tar -czf dsh-session-purge-0.1.10.tgz --transform 's,^,package/,' \
+# 从 npm 安装（包名是与旧同名包区分开的新名字）
+dsh plugin --profile web add dsh-session-purge-jh0oo
+
+# 或从本仓库源码安装
+dsh plugin --profile web add https://github.com/jh0oo/dsh-session-purge
+
+# 或在插件目录下打包（tarball 必须带 package/ 前缀）
+tar -czf dsh-session-purge-jh0oo-0.1.13.tgz --transform 's,^,package/,' \
   index.js client.js lib locale cordis.patch.yml icon.svg README.md CHANGELOG.md LICENSE package.json test tools
 ```
 
@@ -217,8 +223,8 @@ tar -czf dsh-session-purge-0.1.10.tgz --transform 's,^,package/,' \
 ## 测试
 
 ```bash
-npm test     # atomic(26) + schedule(21) + trash(59) + order(18) + e2e(47) + guard(17) + restore-unknown(23)
-#   = 211 条断言
+npm test     # atomic(26) + schedule(21) + trash(59) + order(18) + e2e(50) + guard(17) + restore-unknown(23)
+#   = 214 条断言
 ```
 
 全部测试都在临时 `DSH_HOME` 上运行，脚本开头会断言临时目录不在真实 profile 内，否则直接退出。

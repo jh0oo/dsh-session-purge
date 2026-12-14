@@ -1,6 +1,6 @@
 {
-  "name": "dsh-session-purge",
-  "version": "0.1.10",
+  "name": "dsh-session-purge-jh0oo",
+  "version": "0.1.13",
   "description": "在侧边栏工作区上方新增「删除会话」入口：列出工作区全部会话，多选、全选，先移入回收站（可还原），彻底删除时清空会话日志、投影缓存、会话策略、工作区登记与相关记账，并清理由它独占的附件。",
   "type": "module",
   "main": "index.js",
@@ -44,7 +44,7 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.2 <0.3.0",
+      "dsh": ">=0.2.0-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0",
       "node": ">=22.19",
       "profiles": [
         "web",
@@ -81,7 +81,8 @@
     }
   },
   "engines": {
-    "node": ">=22.19"
+    "node": ">=22.19",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0"
   },
   "scripts": {
     "test": "node test/atomic.test.mjs && node test/schedule.test.mjs && node test/trash.test.mjs && node test/order.test.mjs && node test/e2e.test.mjs && node test/guard.test.mjs && node test/restore-unknown.test.mjs"
